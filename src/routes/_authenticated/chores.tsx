@@ -35,24 +35,24 @@ function ChoresPage() {
 
   async function complete(id: string) {
     const { data, error } = await supabase.rpc("complete_chore", { _chore: id });
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     toast.success(data ? "Done! Next one scheduled." : "Chore done");
     invalidate();
   }
   async function reopen(id: string) {
     const { error } = await supabase.from("chores").update({ completed: false, completed_at: null, completed_by: null }).eq("id", id);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     invalidate();
   }
   async function reassign(id: string, uid: string) {
     const { error } = await supabase.from("chores").update({ assigned_to: uid || null }).eq("id", id);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     invalidate();
   }
   async function remove(id: string) {
     if (!confirm("Delete this chore?")) return;
     const { error } = await supabase.from("chores").delete().eq("id", id);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     invalidate();
   }
 
@@ -112,7 +112,7 @@ function AddChore({ onDone }: { onDone: () => void }) {
     const { error } = await supabase.from("chores").insert({
       household_id: ctx!.household!.id, title: title.trim(), assigned_to: assignee || null, due_date: due || null, recurrence: rec, rotate: rec !== "none" && rotate,
     });
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     toast.success("Chore added");
     setTitle(""); setRec("none"); setRotate(false); setOpen(false); onDone();
   }

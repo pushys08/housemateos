@@ -26,7 +26,7 @@ function Onboarding() {
     setBusy(true);
     const { error } = await fn();
     setBusy(false);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     await qc.invalidateQueries();
     navigate({ to: "/dashboard" });
   }

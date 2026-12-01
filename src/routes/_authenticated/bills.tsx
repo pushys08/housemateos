@@ -38,7 +38,7 @@ function BillsPage() {
     if (!paying) return;
     const b = paying;
     const { error } = await supabase.from("bills").update({ paid: true, paid_at: new Date().toISOString() }).eq("id", b.id);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     if (asExpense && Number(b.amount) > 0) {
       const ids = ctx!.members.map((m) => m.user_id);
       const { error: e2 } = await supabase.rpc("create_expense", {
@@ -56,7 +56,7 @@ function BillsPage() {
   async function remove(id: string) {
     if (!confirm("Delete this bill?")) return;
     const { error } = await supabase.from("bills").delete().eq("id", id);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     invalidate();
   }
 
@@ -124,7 +124,7 @@ function AddBill({ onDone }: { onDone: () => void }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const { error } = await supabase.from("bills").insert({ household_id: ctx!.household!.id, name: name.trim(), amount: Number(amount), due_date: due, recurrence: rec });
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     toast.success("Bill added");
     setName(""); setAmount(""); setRec("none"); setOpen(false); onDone();
   }

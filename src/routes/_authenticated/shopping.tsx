@@ -27,22 +27,22 @@ function ShoppingPage() {
     e.preventDefault();
     if (!name.trim()) return;
     const { error } = await supabase.from("shopping_items").insert({ household_id: ctx!.household!.id, name: name.trim(), quantity: qty.trim() || null });
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     setName(""); setQty(""); invalidate();
   }
   async function toggle(id: string, purchased: boolean) {
     const { error } = await supabase.from("shopping_items").update({ purchased, purchased_by: purchased ? ctx!.user.id : null }).eq("id", id);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     invalidate();
   }
   async function remove(id: string) {
     const { error } = await supabase.from("shopping_items").delete().eq("id", id);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     invalidate();
   }
   async function clearBought() {
     const { error } = await supabase.from("shopping_items").delete().eq("household_id", ctx!.household!.id).eq("purchased", true);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     invalidate();
   }
 

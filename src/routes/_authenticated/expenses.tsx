@@ -36,19 +36,19 @@ function ExpensesPage() {
 
   async function settleUp(other: string) {
     const { error } = await supabase.rpc("settle_up", { _other: other });
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     toast.success(`Settled up with ${nameOf(other)}`);
     invalidate();
   }
   async function toggleSplit(id: string, settled: boolean) {
     const { error } = await supabase.from("expense_splits").update({ settled, settled_at: settled ? new Date().toISOString() : null }).eq("id", id);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     invalidate();
   }
   async function remove(id: string) {
     if (!confirm("Delete this expense?")) return;
     const { error } = await supabase.from("expenses").delete().eq("id", id);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     invalidate();
   }
 
@@ -160,14 +160,14 @@ function AddExpense({ onDone }: { onDone: () => void }) {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (amt <= 0) return toast.error("Enter an amount above £0");
-    if (included.length === 0) return toast.error("Choose who shares this cost");
+    if (amt <= 0) { toast.error("Enter an amount above £0"); return; }
+    if (included.length === 0) { toast.error("Choose who shares this cost"); return; }
     const splits = mode === "equal" ? equal : included.map((id) => ({ user_id: id, amount: Number(custom[id]) || 0 }));
-    if (!sumsMatch(amt, splits.map((s) => s.amount))) return toast.error(`Custom amounts add up to ${gbp(customTotal)}, not ${gbp(amt)}`);
+    if (!sumsMatch(amt, splits.map((s) => s.amount))) { toast.error(`Custom amounts add up to ${gbp(customTotal)}, not ${gbp(amt)}`); return; }
     setBusy(true);
     const { error } = await supabase.rpc("create_expense", { _description: desc, _amount: amt, _paid_by: paidBy, _split_type: mode, _date: date, _splits: splits });
     setBusy(false);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     toast.success("Expense added");
     reset(); setOpen(false); onDone();
   }
