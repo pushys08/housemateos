@@ -12,9 +12,9 @@ export default defineConfig({
         entry: "server",
       },
     }),
+    nitro(),
     viteReact(),
     tailwindcss(),
     tsconfigPaths(),
-    nitro(),
   ],
 });
