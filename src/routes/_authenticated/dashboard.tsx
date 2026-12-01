@@ -36,8 +36,8 @@ function Dashboard() {
 
   const splits = (expenses ?? []).flatMap((e) => e.expense_splits.map((s) => ({ ...s, payer: e.paid_by })));
   const pw = pairwise(me, splits);
-  const iOwe = Object.values(pw).filter((v) => v > 0).reduce((a, b) => a + b, 0);
-  const owedToMe = -Object.values(pw).filter((v) => v < 0).reduce((a, b) => a + b, 0);
+  const iOwe = Object.values(pw).filter((v) => v > 0).reduce((a, b) => a + b, 0) || 0;
+  const owedToMe = 0 - Object.values(pw).filter((v) => v < 0).reduce((a, b) => a + b, 0) || 0;
   const upcoming = (bills ?? []).filter((b) => !b.paid).slice(0, 4);
   const openChores = (chores ?? []).filter((c) => !c.completed);
   const myChores = openChores.filter((c) => c.assigned_to === me);
@@ -49,7 +49,7 @@ function Dashboard() {
         <h1 className="mt-1 font-display text-3xl font-medium md:text-4xl">Hi {ctx!.profile?.display_name?.split(" ")[0]} 👋</h1>
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           <Stat label="You owe" value={gbp(iOwe)} />
-          <Stat label="You're owed" value={gbp(owedToMe)} accent />
+          <Stat label="You're owed" value={gbp(Math.abs(owedToMe))} accent />
           <Stat label="Bills unpaid" value={String((bills ?? []).filter((b) => !b.paid).length)} />
           <Stat label="Your chores" value={String(myChores.length)} />
         </div>
