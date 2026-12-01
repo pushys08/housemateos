@@ -110,7 +110,7 @@ function ExpensesPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-lg font-semibold tabular-nums">{gbp(Number(e.amount))}</span>
-                  <button onClick={() => remove(e.id)} aria-label="Delete expense" className="rounded-lg p-1.5 text-muted-foreground hover:bg-secondary hover:text-destructive"><Trash2 className="h-4 w-4" /></button>
+                  {(e.created_by === me || e.paid_by === me) && <button onClick={() => remove(e.id)} aria-label="Delete expense" className="rounded-lg p-1.5 text-muted-foreground hover:bg-secondary hover:text-destructive"><Trash2 className="h-4 w-4" /></button>}
                 </div>
               </div>
               <ul className="mt-3 flex flex-wrap gap-2">

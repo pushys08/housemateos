@@ -34,6 +34,9 @@ function Onboarding() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-6">
       <div className="w-full max-w-3xl">
+        <div className="mb-6 flex justify-end">
+          <Button variant="ghost" size="sm" onClick={async () => { await qc.cancelQueries(); qc.clear(); await supabase.auth.signOut(); navigate({ to: "/auth", replace: true }); }}>Sign out</Button>
+        </div>
         <h1 className="font-display text-4xl font-medium">Let's set up your house</h1>
         <p className="mt-2 text-muted-foreground">Start a new household, or join your housemates with their invite code.</p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
