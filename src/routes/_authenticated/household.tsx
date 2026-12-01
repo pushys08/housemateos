@@ -21,12 +21,12 @@ function HouseholdPage() {
   const invalidate = useInvalidate();
   const qc = useQueryClient();
   const navigate = useNavigate();
-  const h = ctx!.household!;
-  const [name, setName] = useState(h.name);
+  const h = ctx?.household;
+  const [name, setName] = useState(h?.name ?? "");
 
   async function rename(e: React.FormEvent) {
     e.preventDefault();
-    const { error } = await supabase.from("households").update({ name: name.trim() }).eq("id", h.id);
+    const { error } = await supabase.from("households").update({ name: name.trim() }).eq("id", h!.id);
     if (error) { toast.error(errMsg(error)); return; }
     toast.success("Household renamed");
     invalidate();
@@ -45,6 +45,7 @@ function HouseholdPage() {
     navigate({ to: "/onboarding" });
   }
 
+  if (!h) return null;
   return (
     <div className="max-w-3xl space-y-6">
       <PageHeader title="Household" subtitle={`${ctx!.members.length} housemate${ctx!.members.length === 1 ? "" : "s"}`} />

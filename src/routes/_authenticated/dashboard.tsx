@@ -33,6 +33,7 @@ function Dashboard() {
   const { data: bills } = useBills();
   const { data: chores } = useChores();
   const { data: acts } = useActivities(12);
+  if (!ctx?.household) return null;
 
   const splits = (expenses ?? []).flatMap((e) => e.expense_splits.map((s) => ({ ...s, payer: e.paid_by })));
   const pw = pairwise(me, splits);
